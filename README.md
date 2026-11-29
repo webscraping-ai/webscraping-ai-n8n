@@ -255,7 +255,7 @@ The node handles the following error scenarios:
 - **402**: Billing/quota exceeded - Check your account balance
 - **403**: Invalid API key - Verify your credentials
 - **429**: Too many concurrent requests for your plan - Wait for running requests to finish, or upgrade for a higher limit
-- **500**: Target page errors (the target website returned an error) and other server-side errors, e.g. `ai_unavailable` (the AI model was busy) or Get Structured Data's `timeout` - Those two are not charged; run it again
+- **500**: Target page errors (the target website returned an error) and other server-side errors, e.g. `ai_unavailable` (the AI model was busy) or Get Structured Data's `timeout` - Failed requests are not charged (except a redirect returned because of Error on Redirect); `ai_unavailable` and `timeout` are worth retrying
 - **504**: Timeout errors - Increase timeout parameter
 
 Enable "Continue on Fail" in the node settings to handle errors gracefully in your workflow.

@@ -60,7 +60,7 @@ webscraping-ai-n8n/
 - Required: URL
 - Optional: CSS Selector, Format (JSON/Text)
 
-✅ **Get Text** - Extract visible text content
+✅ **Get Text** - Get the main content as Markdown
 - Required: URL
 - Optional: Text Format (plain/JSON/XML), Return Links
 
@@ -98,7 +98,7 @@ webscraping-ai-n8n/
 - 400: Parameter validation errors
 - 402: Billing/quota exceeded
 - 403: Invalid API key
-- 429: Rate limiting
+- 429: Too many concurrent requests for your plan
 - 500: Target page errors
 - 504: Timeout errors
 - Continue on fail support
