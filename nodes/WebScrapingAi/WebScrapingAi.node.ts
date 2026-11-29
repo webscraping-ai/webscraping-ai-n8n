@@ -84,7 +84,7 @@ export class WebScrapingAi implements INodeType {
 						name: 'Get Text',
 						value: 'text',
 						action: 'Get text content of a web page',
-						description: 'Get the visible text content of a web page',
+						description: 'Get the main content of a web page as Markdown',
 					},
 				],
 				default: 'html',
@@ -251,7 +251,7 @@ export class WebScrapingAi implements INodeType {
 						name: 'Get Text',
 						value: 'text',
 						action: 'Get text content of webpage',
-						description: 'Get the visible text content of a webpage',
+						description: 'Get the main content of a webpage as Markdown',
 					},
 					{
 						name: 'Search (SERP)',
@@ -646,7 +646,8 @@ export class WebScrapingAi implements INodeType {
 							alwaysOpenEditWindow: true,
 						},
 						default: '',
-						description: 'Custom JavaScript code to execute on the target page',
+						description:
+							'Custom JavaScript code to execute on the target page. Only Get HTML runs it; other operations ignore it.',
 					},
 					{
 						displayName: 'Custom Proxy',

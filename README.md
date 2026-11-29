@@ -14,7 +14,7 @@ Node version 2 groups the operations under resources (version 1 workflows keep w
 | Resource | Operation | Version 1 name |
 | --- | --- | --- |
 | Web Page | **Get HTML**: full HTML of a page | Get HTML |
-| Web Page | **Get Text**: visible text content | Get Text |
+| Web Page | **Get Text**: main content as Markdown | Get Text |
 | Web Page | **Get Selected HTML**: HTML of the elements matching a CSS selector | Get Selected HTML |
 | Web Page | **Get Multiple Selections**: HTML for several CSS selectors at once | Get Multiple Selections |
 | AI | **Ask Question**: ask an LLM a question about a page | AI Question |
@@ -78,7 +78,7 @@ Get the full HTML content of a webpage.
 - Return Script Result: Return result of custom JavaScript execution instead of HTML
 
 ### Get Text
-Get the visible text content of a webpage.
+Get the main content of a webpage as Markdown (boilerplate stripped; headings, lists and links kept).
 
 **Parameters:**
 - URL (required): The webpage to retrieve
@@ -180,7 +180,7 @@ All URL-based scraping operations support these advanced options:
 - **Enable JavaScript**: Execute on-page JavaScript (default: true)
 - **JavaScript Timeout**: Max JS rendering time in ms (default: 2000, max: 20000)
 - **Wait For Selector**: CSS selector to wait for before returning content
-- **Custom JavaScript**: Execute custom JavaScript code on the page
+- **Custom JavaScript**: Execute custom JavaScript code on the page (only Get HTML runs it; other operations ignore it)
 - **Device**: Desktop, Mobile, or Tablet emulation
 
 ### Proxy Settings
@@ -254,15 +254,15 @@ The node handles the following error scenarios:
 - **503**: Get Structured Data is still learning the page's structure (`structure_processing`, not charged) - Wait about 30 seconds and run it again
 - **402**: Billing/quota exceeded - Check your account balance
 - **403**: Invalid API key - Verify your credentials
-- **429**: Rate limiting - Reduce request frequency
-- **500**: Target page errors - The target website returned an error
+- **429**: Too many concurrent requests for your plan - Wait for running requests to finish, or upgrade for a higher limit
+- **500**: Target page errors (the target website returned an error) and other server-side errors, e.g. `ai_unavailable` (the AI model was busy) or Get Structured Data's `timeout` - Those two are not charged; run it again
 - **504**: Timeout errors - Increase timeout parameter
 
 Enable "Continue on Fail" in the node settings to handle errors gracefully in your workflow.
 
 ## Live smoke test (development)
 
-`scripts/smoke.ts` sends one live API request for each of the 10 operations on `https://example.com` (the SERP operation searches for "coffee machines"; Search Locations looks up `austin`; Get Structured Data fetches a page on a site with a dedicated parser), a second SERP request with Location `Austin, TX` and Pages `2`, plus one Get Structured Data request on `https://example.com/` (a site without a dedicated parser) that passes if it returns a success envelope with `request_parameters`, a 503 with `error_code` `structure_processing` (learning the structure outlasted the request), a 422 with `error_code` `structure_unavailable`, or a 500 with `error_code` `timeout` or `ai_unavailable` (both retryable). Each request is built by the node's real `buildRequest` helper. The script then adds `api_key` to the query string, as the credential does, and encodes the query string the way n8n's `httpRequest` helper does with the `arrayFormat: 'repeat'` that `buildRequest` sets: arrays go out as repeated keys (`selectors=h1&selectors=p`; the API ignores bracketed `selectors[0]=` arrays), objects as bracketed keys (`fields[title]=...`, `headers[X-Foo]=...`). It checks results, not just status codes: SERP must return non-empty `organic_results` with `search_parameters.q` matching the query (and, for the Austin request, `search_parameters.location_used` containing `Austin`), Search Locations a non-empty list whose first `canonical_name` contains `Austin`, the dedicated-parser Get Structured Data request must return `parse_status` `ok`, the expected `request_parameters.provider` and a non-empty `data.title`, Selected Multiple must return at least one non-empty inner array (the API answers mis-encoded selectors with `[[]]`), AI Fields a non-empty object, and the rest a non-empty body. It prints `ok`/`FAIL` for each operation (never the API key) and exits non-zero if any operation fails. An optional `WEBSCRAPING_AI_API_URL` overrides the base URL and must include the scheme (`http://` or `https://`).
+`scripts/smoke.ts` sends one live API request for each of the 10 operations on `https://example.com` (the SERP operation searches for "coffee machines"; Search Locations looks up `austin`; Get Structured Data fetches a page on a site with a dedicated parser), a second SERP request with Location `Austin, TX` and Pages `2`, plus one Get Structured Data request on `https://example.com/` (a site without a dedicated parser) that passes if it returns a success envelope with `request_parameters`, a 503 with `error_code` `structure_processing` (learning the structure outlasted the request), a 422 with `error_code` `structure_unavailable`, or a 500 with `error_code` `timeout` or `ai_unavailable` (both retryable). Each request is built by the node's real `buildRequest` helper. The script then adds `api_key` to the query string, as the credential does, and encodes the query string the way n8n's `httpRequest` helper does with the `arrayFormat: 'repeat'` that `buildRequest` sets: arrays go out as repeated keys (`selectors=title&selectors=p`; the API ignores bracketed `selectors[0]=` arrays), objects as bracketed keys (`fields[title]=...`, `headers[X-Foo]=...`). It checks results, not just status codes: SERP must return non-empty `organic_results` with `search_parameters.q` matching the query (and, for the Austin request, `search_parameters.location_used` containing `Austin`), Search Locations a non-empty list whose first `canonical_name` contains `Austin`, the dedicated-parser Get Structured Data request must return `parse_status` `ok`, the expected `request_parameters.provider` and a non-empty `data.title`, Selected Multiple must return at least one non-empty inner array (the API answers mis-encoded selectors with `[[]]`), AI Fields a non-empty object, and the rest a non-empty body. It prints `ok`/`FAIL` for each operation (never the API key) and exits non-zero if any operation fails. An optional `WEBSCRAPING_AI_API_URL` overrides the base URL and must include the scheme (`http://` or `https://`).
 
 ```bash
 WEBSCRAPING_AI_API_KEY=your-key npm run smoke

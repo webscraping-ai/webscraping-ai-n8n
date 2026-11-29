@@ -34,7 +34,7 @@
  * axios's default paramsSerializer to `qs.stringify(params, { arrayFormat:
  * 'indices' })` (request-helpers/axios-config.js), but honours a per-request
  * `arrayFormat`, and buildRequest sets `arrayFormat: 'repeat'`. On the wire that looks like:
- *   selectors=h1&selectors=p                 (arrays -> repeated keys)
+ *   selectors=title&selectors=p              (arrays -> repeated keys)
  *   fields%5Btitle%5D=Page%20title           (objects -> bracketed keys)
  *   headers%5BX-Foo%5D=bar
  */
@@ -135,7 +135,7 @@ const cases: Array<[string, string, Record<string, unknown>, 'anySite'?]> = [
 	[
 		'selectedMultiple',
 		'selectedMultiple',
-		{ url: target, selectors: '["h1", "p"]', additionalOptions: cheap },
+		{ url: target, selectors: '["title", "p"]', additionalOptions: cheap },
 	],
 	['serp', 'serp', { q: serpQuery, serpOptions: {} }],
 	['serp:location', 'serp', { q: serpQuery, serpOptions: { location: 'Austin, TX', pages: 2 } }],
