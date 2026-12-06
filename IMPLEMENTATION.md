@@ -57,8 +57,8 @@ webscraping-ai-n8n/
 - Example: `["h1", ".price", "#description"]`
 
 ✅ **Get Selected HTML** - Extract HTML from specific CSS selector
-- Required: URL
-- Optional: CSS Selector, Format (JSON/Text)
+- Required: URL, CSS Selector (required by the API, which answers a 400 "Element not found" without one; the field defaults to `h1`)
+- Optional: Format (JSON/Text)
 
 ✅ **Get Text** - Get the main content as Markdown
 - Required: URL

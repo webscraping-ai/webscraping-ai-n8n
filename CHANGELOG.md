@@ -5,6 +5,7 @@
 - Docs: Get Structured Data's Country no longer claims a fixed `us` default (Indeed country sites, e.g. `uk.indeed.com`, use their own country); its URL help and the README list the retryable, uncharged 500 `timeout`/`ai_unavailable` errors; the README example now shows type `book` and currency `£`.
 - Docs: Timeout's maximum is 25000 ms (larger values are capped), not 30000. The README and IMPLEMENTATION.md now list all four proxy types and 13 countries (adding HK/TR), and the README gives JavaScript Timeout's maximum (20000) and no longer implies Residential is used when Proxy Type isn't set (the API then uses Datacenter).
 - Docs: Get Text returns the page's main content as Markdown (not "visible text"); Custom JavaScript is run only by Get HTML; the README and IMPLEMENTATION.md describe 429 as too many concurrent requests for your plan, and the README's 500 entry also covers server-side errors such as `ai_unavailable` and Get Structured Data's `timeout` and says failed requests are not charged. Dev smoke script: Get Multiple Selections selects `title` and `p` (example.com no longer has an `h1`).
+- Docs: the README and IMPLEMENTATION.md list Get Selected HTML's CSS Selector as required (the API spec requires it; without one the API answers a 400 "Element not found"), not optional.
 - Tests check the proxy, country and device dropdowns list exactly the API's values. Dev smoke script: Get Structured Data on a site without a dedicated parser also accepts a 500 `ai_unavailable`.
 
 ## 1.4.0 — 2026-10-28
