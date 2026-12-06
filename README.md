@@ -90,7 +90,7 @@ Get HTML content of selected page areas by CSS selector.
 
 **Parameters:**
 - URL (required): The webpage to retrieve
-- CSS Selector: The selector for target elements
+- CSS Selector (required): The selector for target elements (defaults to `h1`; the API answers a 400 "Element not found" if it is missing or matches nothing)
 - Response Format: JSON or Text
 
 ### Get Multiple Selections
