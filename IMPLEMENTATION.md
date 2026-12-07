@@ -46,7 +46,7 @@ webscraping-ai-n8n/
 
 ✅ **Get Account Info** - Retrieve account quota and usage
 - No additional parameters required
-- Returns: email, remaining_api_calls, resets_at, remaining_concurrency
+- Returns: email, remaining_monthly_credits, remaining_payg_credits, remaining_total_credits, resets_at, remaining_concurrency (plus the deprecated remaining_api_calls, an alias of remaining_monthly_credits)
 
 ✅ **Get HTML** - Retrieve full HTML content
 - Required: URL
@@ -119,7 +119,7 @@ webscraping-ai-n8n/
 - **Node Name**: WebScraping.AI
 - **Node Type**: Regular Action Node
 - **Group**: transform
-- **Version**: 1
+- **Version**: [1, 2]
 - **n8n API Version**: 1
 - **Connection**: Main input/output
 
@@ -130,15 +130,15 @@ webscraping-ai-n8n/
 - Async/await for API calls
 
 ### Build System
-- **Compiler**: TypeScript 5.8.3
-- **Build Tool**: Gulp for icon copying
-- **Linter**: ESLint 8.57.1 with n8n-specific rules
-- **Formatter**: Prettier 3.5.3
+- **Compiler**: TypeScript ^5.9.2
+- **Build Tool**: @n8n/node-cli (`n8n-node build`)
+- **Linter**: ESLint ^9.32 via `n8n-node lint` with n8n-specific rules
+- **Formatter**: Prettier ^3.6.2
 - **Output**: CommonJS modules in dist/
 
 ### Dependencies
 - **Runtime**: n8n-workflow (peer dependency)
-- **Development**: TypeScript, ESLint, Prettier, Gulp
+- **Development**: TypeScript, @n8n/node-cli, ESLint, Prettier, Jest
 - **Node Version**: >=20.15
 
 ## Code Quality
