@@ -58,7 +58,7 @@ Ask AI a question about a webpage. The LLM will analyze the page content and pro
 
 **Parameters:**
 - URL (required): The webpage to analyze
-- Question (required): The question to ask about the page
+- Question (required): The question to ask about the page. An oversized question is rejected with an error and is not charged.
 - Response Format: JSON or Text
 
 ### AI Extract Fields
@@ -66,7 +66,7 @@ Extract structured data from a webpage using AI.
 
 **Parameters:**
 - URL (required): The webpage to scrape
-- Fields to Extract (required): JSON object defining fields and their descriptions
+- Fields to Extract (required): JSON object defining fields and their descriptions. An oversized object (too many fields, or a field name or description that is too long) is rejected with an error and is not charged.
   - Example: `{"title":"Main product title","price":"Current product price"}`
 
 ### Get HTML
@@ -90,7 +90,7 @@ Get HTML content of selected page areas by CSS selector.
 
 **Parameters:**
 - URL (required): The webpage to retrieve
-- CSS Selector: The selector for target elements
+- CSS Selector (required): The selector for target elements (defaults to `h1`; the API answers a 400 "Element not found" if it is missing or matches nothing)
 - Response Format: JSON or Text
 
 ### Get Multiple Selections

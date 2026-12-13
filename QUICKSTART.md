@@ -103,7 +103,7 @@ Store in Google Sheets → Send Weekly Report
 
 ### SEO Monitoring
 ```
-Schedule Trigger → WebScraping.AI (Get Selected HTML for meta tags) →
+Schedule Trigger → WebScraping.AI (Get HTML) → HTML node (extract meta tag attributes) →
 Check Changes → Log to Database → Alert on Issues
 ```
 
