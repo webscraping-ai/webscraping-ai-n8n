@@ -555,7 +555,7 @@ export class WebScrapingAi implements INodeType {
 				required: true,
 				default: '',
 				description:
-					'Question or instructions to ask the LLM model about the target page. An oversized question gets a 400 error and is not charged.',
+					'Question or instructions to ask the LLM model about the target page. An oversized question is rejected with an error and is not charged.',
 				displayOptions: {
 					show: {
 						operation: ['aiQuestion'],
@@ -570,7 +570,7 @@ export class WebScrapingAi implements INodeType {
 				required: true,
 				default: '{"title":"Main product title","price":"Current product price"}',
 				description:
-					'JSON object defining fields to extract with descriptions. Example: {"title":"Main product title","price":"Current product price"}. An oversized fields object (too many fields, or a field name or description that is too long) gets a 400 error and is not charged.',
+					'JSON object defining fields to extract with descriptions. Example: {"title":"Main product title","price":"Current product price"}. An oversized fields object (too many fields, or a field name or description that is too long) is rejected with an error and is not charged.',
 				displayOptions: {
 					show: {
 						operation: ['aiFields'],

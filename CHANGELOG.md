@@ -7,7 +7,7 @@
 - Docs: Get Text returns the page's main content as Markdown (not "visible text"); Custom JavaScript is run only by Get HTML; the README and IMPLEMENTATION.md describe 429 as too many concurrent requests for your plan, and the README's 500 entry also covers server-side errors such as `ai_unavailable` and Get Structured Data's `timeout` and says failed requests are not charged. Dev smoke script: Get Multiple Selections selects `title` and `p` (example.com no longer has an `h1`).
 - Docs: the README and IMPLEMENTATION.md list Get Selected HTML's CSS Selector as required (the API spec requires it; without one the API answers a 400 "Element not found"), not optional.
 - Docs: the QUICKSTART SEO-monitoring example uses Get HTML plus n8n's HTML node instead of Get Selected HTML, which returns the inner HTML of the first match and so is empty for a `meta` tag.
-- Docs: AI Question's Question and AI Extract Fields' Fields to Extract (help text and README) say an oversized question or fields object gets a 400 error and is not charged.
+- Docs: AI Question's Question and AI Extract Fields' Fields to Extract (help text and README) say an oversized question or fields object is rejected with an error and is not charged.
 - Tests check the proxy, country and device dropdowns list exactly the API's values. Dev smoke script: Get Structured Data on a site without a dedicated parser also accepts a 500 `ai_unavailable`.
 
 ## 1.4.0 — 2026-10-28
