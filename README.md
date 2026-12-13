@@ -15,7 +15,7 @@ Node version 2 groups the operations under resources (version 1 workflows keep w
 | --- | --- | --- |
 | Web Page | **Get HTML**: full HTML of a page | Get HTML |
 | Web Page | **Get Text**: main content as Markdown | Get Text |
-| Web Page | **Get Selected HTML**: HTML of the elements matching a CSS selector | Get Selected HTML |
+| Web Page | **Get Selected HTML**: HTML of the first element matching a CSS selector | Get Selected HTML |
 | Web Page | **Get Multiple Selections**: HTML for several CSS selectors at once | Get Multiple Selections |
 | AI | **Ask Question**: ask an LLM a question about a page | AI Question |
 | AI | **Extract Fields**: extract structured fields from a page with an LLM | AI Extract Fields |
