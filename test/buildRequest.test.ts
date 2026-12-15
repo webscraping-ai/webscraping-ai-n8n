@@ -854,6 +854,13 @@ describe('buildRequest', () => {
 		});
 	});
 
+	describe('required fields', () => {
+		test.each(['selector', 'selectors'])('%s is required (the API rejects a request without it)', (name) => {
+			const field = new WebScrapingAi().description.properties.find((p) => p.name === name)!;
+			expect(field.required).toBe(true);
+		});
+	});
+
 	describe('node description versions', () => {
 		const description = new WebScrapingAi().description;
 		const properties = description.properties;

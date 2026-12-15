@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-webscraping-ai",
-	"version": "1.4.0",
+	"version": "1.5.0",
 	"description": "n8n node to call WebScraping.AI API services - LLM-powered web scraping with JavaScript rendering and proxies.",
 	"keywords": [
 		"n8n-community-node-package",
@@ -49,7 +49,7 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "^0.54.3",
+		"@n8n/node-cli": "^1.5.6",
 		"@types/jest": "^29.5.14",
 		"@types/node": "^24.0.13",
 		"eslint": "^9.32.0",

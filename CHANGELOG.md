@@ -1,6 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## 1.5.0 — 2026-12-15
+- Get Selected HTML's **CSS Selector** is now marked required in the node, as the API requires it (without one the API answers a 400 "Element not found"). Its default stays `h1`, so saved workflows are unchanged.
+- With **Continue On Fail**, an AI Question or AI Extract Fields error that the API returns with only an `error` field (for example a question the page can't answer) now shows that text instead of the raw JSON.
+- Tooling: `@n8n/node-cli` 1.5.6 (was 0.54.3); no config changes needed.
 - Proxy Type gains **Auto**: tries datacenter, then residential, then stealth in one request and bills only the tier that worked (can't be combined with Custom Proxy).
 - Docs: Get Structured Data's Country no longer claims a fixed `us` default (Indeed country sites, e.g. `uk.indeed.com`, use their own country); its URL help and the README list the retryable, uncharged 500 `timeout`/`ai_unavailable` errors; the README example now shows type `book` and currency `£`.
 - Docs: Timeout's maximum is 25000 ms (larger values are capped), not 30000. The README and IMPLEMENTATION.md now list all four proxy types and 13 countries (adding HK/TR), and the README gives JavaScript Timeout's maximum (20000) and no longer implies Residential is used when Proxy Type isn't set (the API then uses Datacenter).

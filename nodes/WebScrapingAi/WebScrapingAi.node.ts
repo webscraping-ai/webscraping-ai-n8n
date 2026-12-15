@@ -582,6 +582,7 @@ export class WebScrapingAi implements INodeType {
 				displayName: 'CSS Selector',
 				name: 'selector',
 				type: 'string',
+				required: true,
 				default: 'h1',
 				description: 'CSS selector for target elements',
 				displayOptions: {
@@ -863,6 +864,8 @@ export class WebScrapingAi implements INodeType {
 									: (apiBody as Record<string, unknown>);
 							errorMessage =
 								(apiError.message as string) ||
+								// /ai/* answers some errors with only a legacy `error` field.
+								(apiError.error as string) ||
 								(apiError.detail as string) ||
 								JSON.stringify(apiError);
 						} catch {

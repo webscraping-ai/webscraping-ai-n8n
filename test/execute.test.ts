@@ -76,6 +76,22 @@ describe('execute: data', () => {
 		expect(JSON.stringify(items)).not.toContain(FAKE_KEY_IN_URL);
 	});
 
+	test('surfaces an /ai/* error that carries only a legacy error field (continueOnFail)', async () => {
+		const reason = 'Invalid page or question: the page does not mention delivery times';
+		const error = Object.assign(new Error('Request failed with status code 400'), {
+			response: { status: 400, body: JSON.stringify({ error: reason }) },
+		});
+		const http = jest.fn().mockRejectedValue(error);
+		const [items] = await new WebScrapingAi().execute.call(
+			context(
+				{ operation: 'aiQuestion', url: 'https://example.com/', question: 'Delivery time?' },
+				http,
+			),
+		);
+
+		expect(items).toEqual([{ json: { error: reason }, pairedItem: { item: 0 } }]);
+	});
+
 	test('redacts the API key from a transport error that quotes the request URL', async () => {
 		const error = new Error(
 			`getaddrinfo ENOTFOUND api.webscraping.ai (https://api.webscraping.ai/data?url=https%3A%2F%2Fexample.com%2F&from_n8n=true&api_key=${FAKE_KEY_IN_URL})`,
