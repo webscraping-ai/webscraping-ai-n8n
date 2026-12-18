@@ -28,7 +28,7 @@ The sections below use the version 1 names.
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation.
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation-and-management) in the n8n community nodes documentation.
 
 ### Install from npm
 
@@ -45,7 +45,7 @@ npm install n8n-nodes-webscraping-ai
 
 ## Prerequisites
 
-You need to have an account with [WebScraping.AI](https://webscraping.ai) and obtain an API key from your [dashboard](https://webscraping.ai/dashboard). [Sign up](https://webscraping.ai/auth/sign_up) to get started — a free trial, no credit card required.
+You need to have an account with [WebScraping.AI](https://webscraping.ai) and obtain an API key from your [dashboard](https://webscraping.ai/dashboard). [Sign up](https://webscraping.ai/) to get started — a free trial, no credit card required.
 
 ## Credentials
 
