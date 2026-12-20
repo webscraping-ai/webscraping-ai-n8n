@@ -113,7 +113,7 @@ Returns:
 ### Search (SERP)
 Get parsed search engine results for a query. Query-shaped rather than URL-shaped: WebScraping.AI handles proxy routing and parsing, so the scraping Advanced Options below don't apply. Billed per results page returned (see [pricing](https://webscraping.ai/docs#serp)); failed searches are not charged.
 
-Every search runs from one fixed location: Location, Latitude and Longitude, or UULE, otherwise the capital of the Country. So repeats and later pages are consistent, and Country defaults to the location's country. Pages fetches up to 5 consecutive pages in one call as one de-duplicated list.
+Every search runs from one fixed location: Location, Latitude and Longitude, or UULE, otherwise the capital of the Country. So repeats and later pages are consistent, and Country defaults to the location's country. Pages fetches up to 3 consecutive pages in one call as one de-duplicated list; a run that would go past page 3, where Google requires sign-in, stops there and is billed for the pages returned (`pagination.pages_capped` is then `true`).
 
 **Parameters:**
 - Query (required): The search query, e.g. `coffee machines`
@@ -123,8 +123,8 @@ Every search runs from one fixed location: Location, Latitude and Longitude, or 
   - Language: Two-letter language code for the results (Google `hl`, default `en`)
   - Latitude / Longitude: Search origin in decimal degrees (set both; sent as plain decimals with up to 7 fraction digits). A number or a decimal string from an expression; a blank value is an error, so leave the option out when there is none
   - Location: Where the search runs from, e.g. `Austin,Texas,United States`, `Austin, TX` or an `id` from Search Locations. Large cities also match local names, e.g. `Москва`. An unknown name returns a 400 that is not charged
-  - Page: Results page number, 10 results per page (default `1`)
-  - Pages: Number of consecutive pages to fetch starting at Page, 1 to 5 (default `1`). Duplicates across pages are removed, `position` counts through the combined list and each result gets a `page` field
+  - Page: Results page number, 10 results per page, 1 to 3 (default `1`). Google requires sign-in beyond page 3, so a higher page returns a 400 that is not charged
+  - Pages: Number of consecutive pages to fetch starting at Page, 1 to 3 (default `1`); a run that would go past page 3 stops there. Duplicates across pages are removed, `position` counts through the combined list and each result gets a `page` field
   - Radius (Meters): Radius around Location or Latitude/Longitude, 1 to 1000
   - UULE: Google-encoded location (`w+CAIQICI…` or `a+…`)
 
