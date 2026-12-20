@@ -130,7 +130,7 @@ Every search runs from one fixed location: Location, Latitude and Longitude, or 
 
 Location, Latitude/Longitude and UULE are alternatives: use one of them. Invalid combinations and out-of-range values are rejected by the API with a 400 that is not charged.
 
-Returns JSON with `search_parameters` (including `location_used`, the catalog place searched from: the Location you gave, a UULE's place, or the Country's capital when none is set, absent for Latitude/Longitude searches; `location_requested`, the Location or UULE as sent; `lat`/`lon`, the point searched from; and `radius`/`pages` when set), `search_information`, `organic_results` (each with `position`, `title`, `link`, `domain`, `displayed_link`, and optional `snippet`/`date`; `page` when Pages is more than 1), optional `related_searches`, and `pagination` (with `pages_returned` when Pages is more than 1).
+Returns JSON with `search_parameters` (including `location_used`, the catalog place searched from: the Location you gave, a UULE's place, or the Country's capital when none is set, absent for Latitude/Longitude searches; `location_requested`, the Location or UULE as sent; `lat`/`lon`, the point searched from; and `radius`/`pages` when set), `search_information`, `organic_results` (each with `position`, `title`, `link`, `domain`, `displayed_link`, and optional `snippet`/`date`; `page` when Pages is more than 1), optional `related_searches`, and `pagination` (with `pages_returned` when Pages is more than 1, `pages_capped: true` when the run stopped at page 3, and `next` absent on the last page and after page 3).
 
 ### Search Locations
 Look up names for Search (SERP)'s Location option. Free, no credits used.
