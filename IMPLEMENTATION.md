@@ -150,15 +150,11 @@ webscraping-ai-n8n/
 ✅ Declaration files generated
 
 ### Linting Status
-⚠️ Minor linting warnings (non-critical):
-- Options alphabetization (improves UX but not required for functionality)
-- Error class formatting (works correctly as-is)
-
-All critical functionality is working correctly.
+✅ `npm run lint` (`n8n-node lint`, n8n's strict community-node rules) passes; CI fails on any lint error.
 
 ## Testing Recommendations
 
-Before publishing to npm, test the following scenarios:
+Manual checks worth running in n8n after larger changes:
 
 ### Basic Functionality Tests
 1. **Credential Test**: Add API key and verify credential test passes
@@ -207,70 +203,33 @@ npm install n8n-nodes-webscraping-ai
 
 3. Restart n8n
 
-## Next Steps
+## Tests
 
-### Before Publishing to npm
-
-1. ✅ Create GitHub repository
-2. ✅ Update repository URL in package.json
-3. ⚠️ Test all operations with real API key
-4. ⚠️ Fix remaining linting warnings (optional, non-critical)
-5. ⚠️ Add automated tests (recommended)
-6. ✅ Verify README is complete
-7. ⚠️ Create CHANGELOG.md
-8. ⚠️ Add CODE_OF_CONDUCT.md
-9. ✅ Verify LICENSE.md
-10. ⚠️ Create logo/icon in better quality (optional)
-
-### After Publishing
-
-1. Submit to n8n community nodes registry
-2. Monitor issues and feedback
-3. Update documentation based on user feedback
-4. Plan v1.1.0 with additional features
+- `npm test` runs the Jest unit tests in `test/`: `buildRequest` (endpoint mapping for all 10 operations, parameters, proxy, country and device dropdowns checked against a copy of the API spec's values, node versions 1 and 2) and `execute` (error output with Continue On Fail, API-key redaction, Get Structured Data and Search Locations results).
+- `npm run smoke` calls every operation once against the live API (see the README's "Live smoke test" section). It uses real credits and is not run in CI.
+- CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run build` and `npm test` on Node.js 24.
 
 ## API Coverage
 
-| API Endpoint | Implemented | Tested |
-|--------------|-------------|---------|
-| /ai/question | ✅ | ⚠️ |
-| /ai/fields | ✅ | ⚠️ |
-| /html | ✅ | ⚠️ |
-| /text | ✅ | ⚠️ |
-| /selected | ✅ | ⚠️ |
-| /selected-multiple | ✅ | ⚠️ |
-| /account | ✅ | ⚠️ |
-
-Legend:
-- ✅ = Complete
-- ⚠️ = Needs action
-- ❌ = Not done
-
-## Known Issues
-
-1. Minor linting warnings about alphabetization (non-functional)
-2. No automated tests yet (manual testing required)
-3. Icon could be higher quality (functional but basic)
+| API Endpoint | Operation (node version 2 resource → operation) |
+|--------------|-------------------------------------------------|
+| /html | Web Page → Get HTML |
+| /text | Web Page → Get Text |
+| /selected | Web Page → Get Selected HTML |
+| /selected-multiple | Web Page → Get Multiple Selections |
+| /ai/question | AI → Ask Question |
+| /ai/fields | AI → Extract Fields |
+| /serp | Search → Search Google |
+| /serp/locations | Search → Get Locations |
+| /data | Structured Data → Get |
+| /account | Account → Get |
 
 ## Support & Resources
 
 - **API Documentation**: https://webscraping.ai/docs
-- **OpenAPI Spec**: /Users/drakula2k/projects/WebScrapingAI/public/openapi.yml
 - **n8n Documentation**: https://docs.n8n.io/integrations/community-nodes/
-- **Implementation Plan**: /Users/drakula2k/projects/WebScrapingAI/n8n.md
+- **Changelog**: CHANGELOG.md
 
 ## License
 
 MIT License - See LICENSE.md for details
-
-## Credits
-
-Implementation based on:
-- WebScraping.AI API v3.2.0
-- n8n community node guidelines
-
----
-
-**Implementation Status**: ✅ COMPLETE and READY FOR TESTING
-
-The node is fully functional and ready for testing with a real API key. After testing, it can be published to npm and submitted to the n8n community nodes registry.
