@@ -8,17 +8,24 @@ on:
 
 jobs:
   test:
+    name: Test (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # @n8n/node-cli pulls in isolated-vm (native, Node >= 24) via n8n-workflow,
+        # so CI can't run on Node 22. Dev tooling only: the published package
+        # has no dependencies.
+        node: ['24', '26']
 
     steps:
       - uses: actions/checkout@v7
 
-      # @n8n/node-cli pulls in isolated-vm (native, Node >= 24) via n8n-workflow.
-      # Dev tooling only: the published package has no dependencies.
-      - name: Use Node.js 24
+      - name: Use Node.js ${{ matrix.node }}
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ matrix.node }}
           cache: 'npm'
 
       - name: Install dependencies

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- CI tests on Node 24 and 26 (was 24 only). `engines` still says `>=20.15`.
+
 ## 1.5.0 — 2026-12-15
 - Get Selected HTML's **CSS Selector** is now marked required in the node, as the API requires it (without one the API answers a 400 "Element not found"). Its default stays `h1`, so saved workflows are unchanged.
 - With **Continue On Fail**, an AI Question or AI Extract Fields error that the API returns with only an `error` field (for example a question the page can't answer) now shows that text instead of the raw JSON.
