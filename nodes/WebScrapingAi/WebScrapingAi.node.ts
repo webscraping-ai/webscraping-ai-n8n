@@ -478,8 +478,7 @@ export class WebScrapingAi implements INodeType {
 							minValue: 1,
 						},
 						default: 1,
-						description:
-							'Results page number (10 results per page), from 1 to 3. Google requires sign-in beyond page 3, so a higher page returns a 400 that is not charged.',
+						description: 'Results page number (10 results per page)',
 					},
 					{
 						displayName: 'Pages',
@@ -491,7 +490,7 @@ export class WebScrapingAi implements INodeType {
 						},
 						default: 1,
 						description:
-							'Number of consecutive results pages to fetch in one call, starting at Page, from 1 to 3; a run that would go past page 3 stops there. Duplicates across pages are removed, position counts through the combined list and each result gets a page field. Billed per results page returned.',
+							'Number of consecutive results pages to fetch in one call, starting at Page; the API may stop early. Duplicates across pages are removed, position counts through the combined list and each result gets a page field. Billed per results page returned.',
 					},
 					{
 						displayName: 'Radius (Meters)',

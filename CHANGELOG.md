@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Docs: Search's Page is 1 to 3 (Google requires sign-in beyond page 3, so a higher page is a 400 that is not charged), and Pages is 1 to 3, not 1 to 5: a run that would go past page 3 stops there and is billed for the pages returned (`pagination.pages_capped` is then `true`). Node help text and README.
+- Docs: Search's Pages no longer states a numeric limit (the old 1 to 5 was wrong); the current Page and Pages limits are in the API docs (https://webscraping.ai/docs#serp). The README's `pagination` description mentions `pages_capped` (`true` when the API stopped a Pages run at its page limit). Node help text and README.
 
 ## 1.5.0 — 2026-12-15
 - Get Selected HTML's **CSS Selector** is now marked required in the node, as the API requires it (without one the API answers a 400 "Element not found"). Its default stays `h1`, so saved workflows are unchanged.
