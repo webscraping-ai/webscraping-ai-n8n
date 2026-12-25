@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Docs: Search's Pages no longer states a numeric limit (the old 1 to 5 is out of date); the current Page and Pages limits are in the API docs (https://webscraping.ai/docs#serp). The README's `pagination` description mentions `pages_capped` (`true` when the API stopped a Pages run at its page limit). Node help text and README.
+
 ## 1.5.0 — 2026-12-15
 - Get Selected HTML's **CSS Selector** is now marked required in the node, as the API requires it (without one the API answers a 400 "Element not found"). Its default stays `h1`, so saved workflows are unchanged.
 - With **Continue On Fail**, an AI Question or AI Extract Fields error that the API returns with only an `error` field (for example a question the page can't answer) now shows that text instead of the raw JSON.

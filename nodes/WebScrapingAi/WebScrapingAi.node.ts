@@ -490,7 +490,7 @@ export class WebScrapingAi implements INodeType {
 						},
 						default: 1,
 						description:
-							'Number of consecutive results pages to fetch in one call, starting at Page, from 1 to 5. Duplicates across pages are removed, position counts through the combined list and each result gets a page field. Billed per results page returned.',
+							'Number of consecutive results pages to fetch in one call, starting at Page; the API may stop early. Duplicates across pages are removed, position counts through the combined list and each result gets a page field. Billed per results page returned.',
 					},
 					{
 						displayName: 'Radius (Meters)',
