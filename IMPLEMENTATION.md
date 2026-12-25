@@ -139,7 +139,7 @@ webscraping-ai-n8n/
 ### Dependencies
 - **Runtime**: n8n-workflow (peer dependency)
 - **Development**: TypeScript, @n8n/node-cli, ESLint, Prettier, Jest
-- **Node Version**: >=20.15
+- **Node Version**: >=24
 
 ## Code Quality
 

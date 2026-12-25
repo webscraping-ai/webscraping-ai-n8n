@@ -21,7 +21,7 @@
 		"url": "https://github.com/webscraping-ai/webscraping-ai-n8n.git"
 	},
 	"engines": {
-		"node": ">=20.15"
+		"node": ">=24"
 	},
 	"scripts": {
 		"build": "n8n-node build",
