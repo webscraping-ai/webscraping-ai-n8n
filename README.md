@@ -113,7 +113,7 @@ Returns:
 ### Search (SERP)
 Get parsed search engine results for a query. Query-shaped rather than URL-shaped: WebScraping.AI handles proxy routing and parsing, so the scraping Advanced Options below don't apply. Billed per results page returned (see [pricing](https://webscraping.ai/docs#serp)); failed searches are not charged.
 
-Every search runs from one fixed location: Location, Latitude and Longitude, or UULE, otherwise the capital of the Country. So repeats and later pages are consistent, and Country defaults to the location's country. Pages fetches up to 5 consecutive pages in one call as one de-duplicated list.
+Every search runs from one fixed location: Location, Latitude and Longitude, or UULE, otherwise the capital of the Country. So repeats and later pages are consistent, and Country defaults to the location's country. Pages fetches consecutive pages in one call as one de-duplicated list; the API may stop early (see `pagination`). The current Page and Pages limits are in the [API docs](https://webscraping.ai/docs#serp).
 
 **Parameters:**
 - Query (required): The search query, e.g. `coffee machines`
@@ -124,13 +124,13 @@ Every search runs from one fixed location: Location, Latitude and Longitude, or 
   - Latitude / Longitude: Search origin in decimal degrees (set both; sent as plain decimals with up to 7 fraction digits). A number or a decimal string from an expression; a blank value is an error, so leave the option out when there is none
   - Location: Where the search runs from, e.g. `Austin,Texas,United States`, `Austin, TX` or an `id` from Search Locations. Large cities also match local names, e.g. `Москва`. An unknown name returns a 400 that is not charged
   - Page: Results page number, 10 results per page (default `1`)
-  - Pages: Number of consecutive pages to fetch starting at Page, 1 to 5 (default `1`). Duplicates across pages are removed, `position` counts through the combined list and each result gets a `page` field
+  - Pages: Number of consecutive pages to fetch starting at Page (default `1`); the API may stop early. Duplicates across pages are removed, `position` counts through the combined list and each result gets a `page` field
   - Radius (Meters): Radius around Location or Latitude/Longitude, 1 to 1000
   - UULE: Google-encoded location (`w+CAIQICI…` or `a+…`)
 
 Location, Latitude/Longitude and UULE are alternatives: use one of them. Invalid combinations and out-of-range values are rejected by the API with a 400 that is not charged.
 
-Returns JSON with `search_parameters` (including `location_used`, the catalog place searched from: the Location you gave, a UULE's place, or the Country's capital when none is set, absent for Latitude/Longitude searches; `location_requested`, the Location or UULE as sent; `lat`/`lon`, the point searched from; and `radius`/`pages` when set), `search_information`, `organic_results` (each with `position`, `title`, `link`, `domain`, `displayed_link`, and optional `snippet`/`date`; `page` when Pages is more than 1), optional `related_searches`, and `pagination` (with `pages_returned` when Pages is more than 1).
+Returns JSON with `search_parameters` (including `location_used`, the catalog place searched from: the Location you gave, a UULE's place, or the Country's capital when none is set, absent for Latitude/Longitude searches; `location_requested`, the Location or UULE as sent; `lat`/`lon`, the point searched from; and `radius`/`pages` when set), `search_information`, `organic_results` (each with `position`, `title`, `link`, `domain`, `displayed_link`, and optional `snippet`/`date`; `page` when Pages is more than 1), optional `related_searches`, and `pagination` (with `pages_returned` when Pages is more than 1, and `pages_capped` when the API stopped the run at its page limit).
 
 ### Search Locations
 Look up names for Search (SERP)'s Location option. Free, no credits used.
