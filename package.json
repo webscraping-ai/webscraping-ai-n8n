@@ -54,7 +54,7 @@
 		"@types/node": "^24.0.13",
 		"eslint": "^9.32.0",
 		"jest": "^29.7.0",
-		"n8n-workflow": "^2.46.0",
+		"n8n-workflow": "^3.7.3",
 		"prettier": "^3.6.2",
 		"rimraf": "^6.0.1",
 		"ts-jest": "^29.4.9",
