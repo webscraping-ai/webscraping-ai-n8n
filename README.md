@@ -127,7 +127,7 @@ Every search runs from one fixed location: Location, Latitude and Longitude, or 
   - Location: Where the search runs from, e.g. `Austin,Texas,United States`, `Austin, TX` or an `id` from Search Locations. Large cities also match local names, e.g. `Москва`. An unknown name returns a 400 that is not charged
   - Page: Results page number, 10 results per page (default `1`)
   - Pages: Number of consecutive pages to fetch starting at Page (default `1`); the API may stop early. Duplicates across pages are removed, `position` counts through the combined list and each result gets a `page` field
-  - Radius (Meters): Radius around Location or Latitude/Longitude, 1 to 1000
+  - Radius (Meters): Radius around Location or Latitude/Longitude
   - UULE: Google-encoded location (`w+CAIQICI…` or `a+…`)
 
 Location, Latitude/Longitude and UULE are alternatives: use one of them. Invalid combinations and out-of-range values are rejected by the API with a 400 that is not charged.
@@ -139,7 +139,7 @@ Look up names for Search (SERP)'s Location option. Free, no credits used.
 
 **Parameters:**
 - Query: Part of a location name in English, e.g. `austin`. Without it, the most populous locations are returned
-- Limit: Maximum number of locations to return (default `50`). The API returns at most 10, so a larger Limit is sent as 10
+- Limit: Maximum number of locations to return (default `50`). A value above the API's maximum is lowered to it; see the [API docs](https://webscraping.ai/docs)
 
 Returns one item per location, most populous first, with `id`, `google_id`, `google_parent_id`, `name`, `canonical_name`, `country_code`, `target_type` (e.g. `City`, `State`, `Country`), `reach` (approximate population) and `gps` (`[longitude, latitude]`). Pass `canonical_name` (or `id`) as Location.
 
@@ -180,7 +180,7 @@ All URL-based scraping operations support these advanced options:
 
 ### Browser & Rendering
 - **Enable JavaScript**: Execute on-page JavaScript (default: true)
-- **JavaScript Timeout**: Max JS rendering time in ms (default: 2000, max: 20000)
+- **JavaScript Timeout**: Max JS rendering time in ms (default: 2000)
 - **Wait For Selector**: CSS selector to wait for before returning content
 - **Custom JavaScript**: Execute custom JavaScript code on the page (only Get HTML runs it; other operations ignore it)
 - **Device**: Desktop, Mobile, or Tablet emulation
@@ -192,7 +192,7 @@ All URL-based scraping operations support these advanced options:
 
 ### Request Configuration
 - **Headers**: Custom HTTP headers as JSON object
-- **Timeout**: Max page retrieval time in ms (default: 10000, max: 25000; larger values are capped)
+- **Timeout**: Max page retrieval time in ms (default: 10000; the API caps larger values, see the [API docs](https://webscraping.ai/docs))
 - **Error on 404**: Return error on 404 status
 - **Error on Redirect**: Return error on redirects
 
