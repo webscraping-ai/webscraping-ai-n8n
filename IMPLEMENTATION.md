@@ -181,7 +181,7 @@ Manual checks worth running in n8n after larger changes:
 
 ### For Development/Testing
 
-Needs Node.js 24 (the `@n8n/node-cli` dev tooling).
+Needs Node.js 24 or newer (the `@n8n/node-cli` dev tooling).
 
 ```bash
 git clone https://github.com/webscraping-ai/webscraping-ai-n8n.git
@@ -207,7 +207,7 @@ npm install n8n-nodes-webscraping-ai
 
 - `npm test` runs the Jest unit tests in `test/`: `buildRequest` (endpoint mapping for all 10 operations, parameters, proxy, country and device dropdowns checked against a copy of the API spec's values, node versions 1 and 2) and `execute` (error output with Continue On Fail, API-key redaction, Get Structured Data and Search Locations results).
 - `npm run smoke` calls every operation once against the live API (see the README's "Live smoke test" section). It uses real credits and is not run in CI.
-- CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run build` and `npm test` on Node.js 24.
+- CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run build` and `npm test` on Node.js 24 and 26.
 
 ## API Coverage
 

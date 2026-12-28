@@ -22,7 +22,7 @@ npm install
 npm run dev
 ```
 
-`npm run dev` (Node.js 24) starts a local n8n with the node installed and rebuilds it on every change.
+`npm run dev` (Node.js 24 or newer) starts a local n8n with the node installed and rebuilds it on every change.
 
 ## Setup Credentials
 

@@ -45,6 +45,8 @@ npm install n8n-nodes-webscraping-ai
 
 ## Prerequisites
 
+Self-hosted n8n requires Node.js 24 or newer.
+
 You need to have an account with [WebScraping.AI](https://webscraping.ai) and obtain an API key from your [dashboard](https://webscraping.ai/dashboard). [Sign up](https://webscraping.ai/) to get started — a free trial, no credit card required.
 
 ## Credentials
@@ -272,7 +274,7 @@ It uses real credits (see [pricing](https://webscraping.ai/docs); page operation
 
 ## Development
 
-Built with n8n's [`@n8n/node-cli`](https://www.npmjs.com/package/@n8n/node-cli) (`n8n-node`). Its dev dependencies need Node.js 24.
+Built with n8n's [`@n8n/node-cli`](https://www.npmjs.com/package/@n8n/node-cli) (`n8n-node`). Its dev dependencies need Node.js 24 or newer.
 
 ```bash
 npm install
