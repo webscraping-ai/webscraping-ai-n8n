@@ -139,7 +139,7 @@ Look up names for Search (SERP)'s Location option. Free, no credits used.
 
 **Parameters:**
 - Query: Part of a location name in English, e.g. `austin`. Without it, the most populous locations are returned
-- Limit: Maximum number of locations to return (default `50`). A value above the API's maximum is lowered to it; see the [API docs](https://webscraping.ai/docs)
+- Limit: Maximum number of locations to return (default `50`, which means the API default). Any other value is sent as given, and the API rejects one above its maximum with a 400; see the [API docs](https://webscraping.ai/docs)
 
 Returns one item per location, most populous first, with `id`, `google_id`, `google_parent_id`, `name`, `canonical_name`, `country_code`, `target_type` (e.g. `City`, `State`, `Country`), `reach` (approximate population) and `gps` (`[longitude, latitude]`). Pass `canonical_name` (or `id`) as Location.
 

@@ -605,13 +605,22 @@ describe('buildRequest', () => {
 			expect(req.qs).toEqual({ limit: 10, from_n8n: true });
 		});
 
-		test.each([
-			[10, 10],
-			[11, 10],
-			[50, 10],
-		])('caps limit %p at the API maximum (%p)', (limit, sent) => {
+		test('does not send the untouched default limit, so the API default applies', () => {
+			const limitField = new WebScrapingAi().description.properties.find(
+				(p) => p.name === 'limit' && p.displayOptions?.show?.operation?.includes('serpLocations'),
+			)!;
+			expect(limitField.default).toBe(50);
+			const req = buildRequest(
+				fakeNode,
+				'serpLocations',
+				getParamFrom({ q: 'austin', limit: limitField.default }),
+			);
+			expect(req.qs).toEqual({ q: 'austin', from_n8n: true });
+		});
+
+		test.each([1, 9, 10, 11, 49, 51, 100])('sends limit %p as given', (limit) => {
 			const req = buildRequest(fakeNode, 'serpLocations', getParamFrom({ limit }));
-			expect(req.qs).toEqual({ limit: sent, from_n8n: true });
+			expect(req.qs).toEqual({ limit, from_n8n: true });
 		});
 
 		test.each([0, -1, 2.5, NaN, '3'])('rejects invalid limit %p', (limit) => {
