@@ -151,7 +151,7 @@ export function buildRequest(
 			if (!(Number.isSafeInteger(limit) && (limit as number) >= 1)) {
 				throw new NodeOperationError(node, 'Limit must be a whole number of 1 or more');
 			}
-			// The field defaults to 50 (n8n convention); the API caps at 10 and 400s above.
+			// The field defaults to 50 (n8n convention); the API's maximum is lower and it 400s above.
 			queryParams.limit = Math.min(limit as number, SERP_LOCATIONS_MAX_LIMIT);
 		}
 	} else if (operation === 'data') {

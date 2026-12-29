@@ -68,7 +68,7 @@ webscraping-ai-n8n/
 
 ✅ **Browser & Rendering**
 - Enable JavaScript (boolean, default: true)
-- JavaScript Timeout (1-20000ms, default: 2000)
+- JavaScript Timeout (ms, default: 2000)
 - Wait For Selector (CSS selector)
 - Custom JavaScript (execute custom code on page)
 - Device (Desktop/Mobile/Tablet)
@@ -80,7 +80,7 @@ webscraping-ai-n8n/
 
 ✅ **Request Configuration**
 - Headers (JSON object)
-- Timeout (1-25000ms, default: 10000)
+- Timeout (ms, default: 10000)
 - Error on 404 (boolean)
 - Error on Redirect (boolean)
 

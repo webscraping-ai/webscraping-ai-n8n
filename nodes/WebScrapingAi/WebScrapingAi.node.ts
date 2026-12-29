@@ -444,7 +444,7 @@ export class WebScrapingAi implements INodeType {
 						},
 						default: 0,
 						description:
-							'Latitude of the search origin in decimal degrees, from -90 to 90. Requires Longitude; cannot be combined with Location or UULE.',
+							'Latitude of the search origin in decimal degrees. Requires Longitude; cannot be combined with Location or UULE.',
 					},
 					{
 						displayName: 'Location',
@@ -466,7 +466,7 @@ export class WebScrapingAi implements INodeType {
 						},
 						default: 0,
 						description:
-							'Longitude of the search origin in decimal degrees, from -180 to 180. Requires Latitude; cannot be combined with Location or UULE.',
+							'Longitude of the search origin in decimal degrees. Requires Latitude; cannot be combined with Location or UULE.',
 					},
 					{
 						displayName: 'Page',
@@ -501,7 +501,7 @@ export class WebScrapingAi implements INodeType {
 							minValue: 1,
 						},
 						default: 1000,
-						description: 'Radius in meters around Location or Latitude/Longitude, from 1 to 1000',
+						description: 'Radius in meters around Location or Latitude/Longitude',
 					},
 					{
 						displayName: 'UULE',
@@ -536,11 +536,11 @@ export class WebScrapingAi implements INodeType {
 				typeOptions: {
 					minValue: 1,
 				},
-				// n8n's lint requires 50 for a Limit. The API returns at most 10 locations
-				// and answers a larger limit with a 400, so buildRequest caps it at 10.
+				// n8n's lint requires 50 for a Limit. The API's own maximum is
+				// lower and it answers a larger limit with a 400, so buildRequest caps it.
 				default: 50,
 				description: 'Max number of results to return',
-				hint: 'At most 10 locations are returned',
+				hint: 'A value above the API maximum is lowered to it',
 				displayOptions: {
 					show: {
 						operation: ['serpLocations'],
@@ -704,7 +704,7 @@ export class WebScrapingAi implements INodeType {
 						name: 'js_timeout',
 						type: 'number',
 						default: 2000,
-						description: 'Maximum JavaScript rendering time in milliseconds (1-20000)',
+						description: 'Maximum JavaScript rendering time in milliseconds',
 					},
 					{
 						displayName: 'Proxy Type',
@@ -726,7 +726,7 @@ export class WebScrapingAi implements INodeType {
 						type: 'number',
 						default: 10000,
 						description:
-							'Maximum web page retrieval time in milliseconds (1-25000; larger values are capped at 25000)',
+							'Maximum web page retrieval time in milliseconds. The API caps larger values.',
 					},
 					{
 						displayName: 'Wait For Selector',
