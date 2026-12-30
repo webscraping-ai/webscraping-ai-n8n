@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Docs: exact API limits (Timeout, JavaScript Timeout, Search's Pages and Radius, Search Locations' Limit) are no longer stated; the current limits are in the API docs (https://webscraping.ai/docs). The README's `pagination` description mentions `pages_capped` (`true` when the API stopped a Pages run at its page limit). Node help text and README.
+- **Search Locations**: Limit is no longer lowered to a fixed maximum. The default, 50, isn't sent, so the API uses its own default and nodes left on the default return the same results as before. Any other value is sent as given; the API rejects one above its maximum with a 400, where the node used to lower it.
 - `engines.node` is `>=24` (was `>=20.15`), the oldest Node version CI tests. CI tests on Node 24 and 26 (was 24 only).
 
 ## 1.5.0 — 2026-12-15

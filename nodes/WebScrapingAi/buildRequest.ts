@@ -36,7 +36,8 @@ const SERP_INTEGER_OPTIONS: Record<string, string> = {
 	radius: 'Radius',
 };
 const SERP_COORDINATE_OPTIONS: Record<string, string> = { lat: 'Latitude', lon: 'Longitude' };
-const SERP_LOCATIONS_MAX_LIMIT = 10;
+// The Limit field's default, required by n8n's lint. It means "not set": see below.
+const SERP_LOCATIONS_DEFAULT_LIMIT = 50;
 
 // Extra Parameters can't carry these: api_key comes from the credential, and
 // url is the operation's own field.
@@ -151,8 +152,10 @@ export function buildRequest(
 			if (!(Number.isSafeInteger(limit) && (limit as number) >= 1)) {
 				throw new NodeOperationError(node, 'Limit must be a whole number of 1 or more');
 			}
-			// The field defaults to 50 (n8n convention); the API's maximum is lower and it 400s above.
-			queryParams.limit = Math.min(limit as number, SERP_LOCATIONS_MAX_LIMIT);
+			// 50 is the untouched default (n8n doesn't tell the two apart) and the API answers
+			// it with a 400, so leave it out and let the API use its own default. Any other
+			// value is sent as given; the API checks the upper limit.
+			if (limit !== SERP_LOCATIONS_DEFAULT_LIMIT) queryParams.limit = limit as number;
 		}
 	} else if (operation === 'data') {
 		// None of the scraping additionalOptions apply. The URL is deliberately not

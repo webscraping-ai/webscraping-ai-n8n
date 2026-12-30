@@ -536,11 +536,11 @@ export class WebScrapingAi implements INodeType {
 				typeOptions: {
 					minValue: 1,
 				},
-				// n8n's lint requires 50 for a Limit. The API's own maximum is
-				// lower and it answers a larger limit with a 400, so buildRequest caps it.
+				// n8n's lint requires 50 for a Limit. The API would answer
+				// that with a 400, so buildRequest doesn't send 50 and the API default applies.
 				default: 50,
 				description: 'Max number of results to return',
-				hint: 'A value above the API maximum is lowered to it',
+				hint: '50 means the API default. Any other value is sent as given.',
 				displayOptions: {
 					show: {
 						operation: ['serpLocations'],
